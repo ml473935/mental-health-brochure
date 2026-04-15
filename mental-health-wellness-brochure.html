@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equilibrium — Integrative Mental Wellness Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1A1F2E;
+  --ink-mid: #3D4558;
+  --ink-muted: #7A8499;
+  --paper: #F8F6F1;
+  --warm: #FFFDF8;
+  --w2-hue: #2D6E7E;
+  --w2-light: #E3F0F4;
+  --w2-pale: #F0F7F9;
+  --w2-dark: #1A4A57;
+  --w3-hue: #7B4F8A;
+  --w3-light: #F0E8F5;
+  --w3-pale: #F7F2FA;
+  --w3-dark: #4E2F5E;
+  --w4-hue: #B87333;
+  --w4-light: #FBF0E3;
+  --w4-pale: #FDF6EE;
+  --w4-dark: #7A4A18;
+  --border: rgba(26,31,46,0.1);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Jost', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ── COVER ── */
+.cover {
+  min-height: 100vh;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(45,110,126,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 55% at 85% 15%, rgba(123,79,138,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(184,115,51,0.07) 0%, transparent 50%);
+}
+.week-dots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+.week-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+.wd2 { background: #5DB5C8; }
+.wd3 { background: #C89BD4; }
+.wd4 { background: #E8B97A; }
+
+.cover-eyebrow {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.cover-title {
+  font-family: var(--serif);
+  font-size: clamp(5rem, 13vw, 9.5rem);
+  font-weight: 400;
+  color: #fff;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+.cover-title em { font-style: italic; color: rgba(255,255,255,0.45); }
+.cover-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 3rem;
+  position: relative;
+  letter-spacing: 0.02em;
+}
+.cover-week-badges {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  margin-bottom: 3.5rem;
+}
+.cwbadge {
+  padding: 7px 20px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: 0.5px solid;
+}
+.cwb2 { border-color: rgba(93,181,200,0.4); color: rgba(93,181,200,0.85); }
+.cwb3 { border-color: rgba(200,155,212,0.4); color: rgba(200,155,212,0.85); }
+.cwb4 { border-color: rgba(232,185,122,0.4); color: rgba(232,185,122,0.85); }
+.cover-desc {
+  max-width: 500px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.38);
+  line-height: 1.85;
+  position: relative;
+}
+.cover-line {
+  position: absolute;
+  bottom: 3rem;
+  width: 0.5px;
+  height: 50px;
+  background: rgba(255,255,255,0.15);
+  left: 50%;
+}
+
+/* ── NAV STRIP (week tabs) ── */
+.week-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--warm);
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 0 1rem;
+}
+.wnav-btn {
+  padding: 1rem 2rem;
+  border: none;
+  background: none;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--ink-muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.wnav-btn:hover { color: var(--ink); }
+.wnav-btn.w2.active { color: var(--w2-hue); border-bottom-color: var(--w2-hue); }
+.wnav-btn.w3.active { color: var(--w3-hue); border-bottom-color: var(--w3-hue); }
+.wnav-btn.w4.active { color: var(--w4-hue); border-bottom-color: var(--w4-hue); }
+
+/* ── WEEK SECTIONS ── */
+.week-section { display: none; }
+.week-section.active { display: block; }
+
+/* ── WEEK HERO ── */
+.week-hero {
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.w2-hero { background: var(--w2-pale); border-bottom: 0.5px solid rgba(45,110,126,0.12); }
+.w3-hero { background: var(--w3-pale); border-bottom: 0.5px solid rgba(123,79,138,0.12); }
+.w4-hero { background: var(--w4-pale); border-bottom: 0.5px solid rgba(184,115,51,0.12); }
+
+.hero-week-label {
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.w2-label { color: var(--w2-hue); }
+.w3-label { color: var(--w3-hue); }
+.w4-label { color: var(--w4-hue); }
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+.hero-title em { font-style: italic; }
+.w2-title em { color: var(--w2-hue); }
+.w3-title em { color: var(--w3-hue); }
+.w4-title em { color: var(--w4-hue); }
+
+.hero-desc {
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  color: var(--ink-mid);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.hero-pillars {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.pillar-chip {
+  font-size: 11px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+.w2-chip { background: var(--w2-light); color: var(--w2-dark); }
+.w3-chip { background: var(--w3-light); color: var(--w3-dark); }
+.w4-chip { background: var(--w4-light); color: var(--w4-dark); }
+
+/* ── CONTENT AREA ── */
+.content-area {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 4rem;
+}
+
+/* ── TOPIC CARDS ── */
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.topic-card {
+  background: var(--warm);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 0.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+}
+.topic-card:hover { box-shadow: 0 6px 28px rgba(26,31,46,0.07); }
+
+.topic-card.featured {
+  grid-column: 1 / -1;
+}
+
+.card-top {
+  padding: 1.4rem 1.5rem 1rem;
+  border-bottom: 0.5px solid var(--border);
+}
+.card-num {
+  font-family: var(--serif);
+  font-size: 2.8rem;
+  font-weight: 400;
+  line-height: 1;
+  float: right;
+  margin-top: -0.3rem;
+  opacity: 0.08;
+  color: var(--ink);
+}
+.topic-category {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.w2-cat { color: var(--w2-hue); }
+.w3-cat { color: var(--w3-hue); }
+.w4-cat { color: var(--w4-hue); }
+
+.topic-title {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 0.4rem;
+  clear: right;
+}
+.topic-desc {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.card-body { padding: 1.25rem 1.5rem; flex: 1; }
+
+.subsection-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.detail-list {
+  list-style: none;
+  margin-bottom: 1rem;
+}
+.detail-list li {
+  padding: 5px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 12.5px;
+  color: var(--ink-mid);
+  line-height: 1.5;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.detail-list li:last-child { border-bottom: none; }
+.detail-list li::before {
+  content: '—';
+  font-size: 10px;
+  flex-shrink: 0;
+  opacity: 0.3;
+  margin-top: 1px;
+}
+
+.insight-box {
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.w2-insight { background: var(--w2-light); color: var(--w2-dark); }
+.w3-insight { background: var(--w3-light); color: var(--w3-dark); }
+.w4-insight { background: var(--w4-light); color: var(--w4-dark); }
+.insight-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 4px;
+  opacity: 0.7;
+}
+
+/* Featured wide card */
+.featured-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.featured-inner .card-top {
+  border-bottom: none;
+  border-right: 0.5px solid var(--border);
+}
+.featured-inner .card-body {
+  border-right: 0.5px solid var(--border);
+}
+.featured-right {
+  display: flex;
+  flex-direction: column;
+}
+.featured-right .card-body { border-right: none; flex: 1; }
+
+/* ── COMPARISON TABLE ── */
+.compare-wrap {
+  background: var(--warm);
+  border: 0.5px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.compare-header {
+  display: grid;
+  gap: 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.compare-header.two-col { grid-template-columns: 1.2fr 1fr 1fr; }
+.compare-header.three-col { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+.ch-cell {
+  padding: 10px 14px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border-right: 0.5px solid var(--border);
+}
+.ch-cell:last-child { border-right: none; }
+.compare-row {
+  display: grid;
+  border-bottom: 0.5px solid var(--border);
+}
+.compare-row.two-col { grid-template-columns: 1.2fr 1fr 1fr; }
+.compare-row.three-col { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+.compare-row:last-child { border-bottom: none; }
+.cr-cell {
+  padding: 9px 14px;
+  font-size: 12px;
+  color: var(--ink-mid);
+  border-right: 0.5px solid var(--border);
+  line-height: 1.5;
+}
+.cr-cell:first-child { font-weight: 500; color: var(--ink); }
+.cr-cell:last-child { border-right: none; }
+.dot-high { color: #2D7E4E; font-weight: 500; }
+.dot-mod  { color: #B87333; font-weight: 500; }
+.dot-low  { color: var(--ink-muted); }
+
+/* ── PRACTICE CARDS (modalities) ── */
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.practice-card {
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 0.5px solid;
+  position: relative;
+  overflow: hidden;
+}
+.w2-practice { background: var(--w2-pale); border-color: rgba(45,110,126,0.18); }
+.w3-practice { background: var(--w3-pale); border-color: rgba(123,79,138,0.18); }
+.w4-practice { background: var(--w4-pale); border-color: rgba(184,115,51,0.18); }
+.practice-icon {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.8rem;
+  margin-bottom: 0.6rem;
+  line-height: 1;
+}
+.w2-practice .practice-icon { color: var(--w2-hue); }
+.w3-practice .practice-icon { color: var(--w3-hue); }
+.w4-practice .practice-icon { color: var(--w4-hue); }
+.practice-name {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.practice-blurb {
+  font-size: 12px;
+  color: var(--ink-mid);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+.practice-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ptag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-weight: 400;
+}
+.w2-ptag { background: rgba(45,110,126,0.12); color: var(--w2-dark); }
+.w3-ptag { background: rgba(123,79,138,0.12); color: var(--w3-dark); }
+.w4-ptag { background: rgba(184,115,51,0.12); color: var(--w4-dark); }
+
+/* ── COUNSELING FRAMEWORK ── */
+.framework-box {
+  background: var(--warm);
+  border: 0.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+.framework-title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.framework-steps {
+  counter-reset: fstep;
+  list-style: none;
+  margin-top: 1rem;
+}
+.framework-steps li {
+  counter-increment: fstep;
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 13px;
+  color: var(--ink-mid);
+  line-height: 1.55;
+  align-items: flex-start;
+}
+.framework-steps li:last-child { border-bottom: none; }
+.framework-steps li::before {
+  content: counter(fstep, decimal-leading-zero);
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  min-width: 28px;
+  padding-top: 1px;
+}
+.step-bold { font-weight: 500; color: var(--ink); }
+
+/* ── STRESS INVENTORY EXERCISE ── */
+.exercise-box {
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+.w3-exercise { background: var(--w3-light); border: 0.5px solid rgba(123,79,138,0.18); }
+.exercise-title {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--w3-dark);
+  margin-bottom: 0.35rem;
+}
+.exercise-sub { font-size: 12px; color: var(--w3-hue); margin-bottom: 1.25rem; opacity: 0.85; }
+.inventory-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.inv-col { background: rgba(255,255,255,0.6); border-radius: 10px; padding: 1rem; }
+.inv-col-title {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--w3-hue);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 0.5px solid rgba(123,79,138,0.12);
+}
+.inv-item {
+  font-size: 12px;
+  color: var(--ink-mid);
+  padding: 4px 0;
+  border-bottom: 0.5px solid rgba(123,79,138,0.08);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.inv-item:last-child { border-bottom: none; }
+.inv-item::before {
+  content: '';
+  width: 12px; height: 12px;
+  border: 0.5px solid rgba(123,79,138,0.3);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* ── PURPOSE FRAMEWORK ── */
+.purpose-quad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+.pq-cell {
+  background: var(--warm);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+.pq-num {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--w4-light);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.pq-title {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.pq-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.5rem 0;
+}
+.section-divider::before, .section-divider::after {
+  content: ''; flex: 1; height: 0.5px; background: var(--border);
+}
+.sd-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* ── SECTION HEADING ── */
+.content-heading {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.content-heading em { font-style: italic; }
+.content-subheading {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+/* ── CALLOUT ── */
+.callout {
+  border-left: 2px solid;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-radius: 0 10px 10px 0;
+  font-size: 13px;
+  line-height: 1.7;
+  font-style: italic;
+}
+.w2-callout { border-color: var(--w2-hue); background: var(--w2-pale); color: var(--w2-dark); }
+.w3-callout { border-color: var(--w3-hue); background: var(--w3-pale); color: var(--w3-dark); }
+.w4-callout { border-color: var(--w4-hue); background: var(--w4-pale); color: var(--w4-dark); }
+.callout-src { font-size: 11px; font-style: normal; margin-top: 4px; opacity: 0.65; }
+
+/* ── FOOTER ── */
+.program-footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.35);
+  padding: 3.5rem 2rem;
+  text-align: center;
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+.footer-logo em { font-style: italic; color: rgba(255,255,255,0.35); }
+.footer-week-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 1rem 0;
+}
+.footer-desc {
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto 0.75rem;
+}
+.footer-disclaimer {
+  font-size: 11px;
+  opacity: 0.4;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .featured-inner { grid-template-columns: 1fr; }
+  .featured-inner .card-top { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .featured-inner .card-body { border-right: none; }
+  .inventory-grid { grid-template-columns: 1fr; }
+  .purpose-quad { grid-template-columns: 1fr; }
+  .wnav-btn { padding: 0.75rem 1rem; font-size: 9.5px; }
+  .compare-header.three-col, .compare-row.three-col { grid-template-columns: 1.2fr 1fr 1fr 1fr; }
+}
+
+@media print {
+  .week-nav { display: none; }
+  .week-section { display: block !important; page-break-before: always; }
+  .cover { min-height: auto; page-break-after: always; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ COVER ═══════════════════ -->
+<section class="cover">
+  <div class="cover-bg"></div>
+  <div class="week-dots">
+    <div class="week-dot wd2"></div>
+    <div class="week-dot wd3"></div>
+    <div class="week-dot wd4"></div>
+  </div>
+  <p class="cover-eyebrow">Integrative Mental Wellness Program</p>
+  <h1 class="cover-title">Equi<em>lib</em>rium</h1>
+  <p class="cover-sub">A three-week journey into body, mind & spirit</p>
+  <div class="cover-week-badges">
+    <span class="cwbadge cwb2">Week 2 — Physical Activity</span>
+    <span class="cwbadge cwb3">Week 3 — Stress Management</span>
+    <span class="cwbadge cwb4">Week 4 — Spiritual Wellness</span>
+  </div>
+  <p class="cover-desc">Evidence-informed curriculum covering movement science, manual therapies, stress physiology, and the dimensions of purpose, contentment, and spiritual health — designed for clinicians and caregivers advising patients.</p>
+  <div class="cover-line"></div>
+</section>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav class="week-nav">
+  <button class="wnav-btn w2 active" onclick="showWeek('w2')">Week 2 — Physical Activity</button>
+  <button class="wnav-btn w3" onclick="showWeek('w3')">Week 3 — Stress Management</button>
+  <button class="wnav-btn w4" onclick="showWeek('w4')">Week 4 — Spiritual Wellness</button>
+</nav>
+
+<!-- ═══════════════════ WEEK 2 ═══════════════════ -->
+<section class="week-section active" id="w2">
+  <div class="week-hero w2-hero">
+    <p class="hero-week-label w2-label">Week 2</p>
+    <h2 class="hero-title w2-title">Physical Activity<br>& <em>Exercise</em></h2>
+    <p class="hero-desc">Movement is medicine. This week explores the science of physical activity — from global guidelines to the neurological and physiological impact of aerobic, anaerobic, isometric, and isotonic exercise — alongside manual therapies, movement arts, and how to counsel patients effectively.</p>
+    <div class="hero-pillars">
+      <span class="pillar-chip w2-chip">WHO Guidelines</span>
+      <span class="pillar-chip w2-chip">Healthy People 2030</span>
+      <span class="pillar-chip w2-chip">Aerobic vs. Anaerobic</span>
+      <span class="pillar-chip w2-chip">Isometric vs. Isotonic</span>
+      <span class="pillar-chip w2-chip">Calorie Timing</span>
+      <span class="pillar-chip w2-chip">Manual Therapies</span>
+      <span class="pillar-chip w2-chip">Yoga · Tai Chi · Qigong</span>
+      <span class="pillar-chip w2-chip">Acupuncture</span>
+      <span class="pillar-chip w2-chip">Patient Counseling</span>
+    </div>
+  </div>
+
+  <div class="content-area">
+
+    <!-- GUIDELINES -->
+    <h3 class="content-heading">Global <em>Guidelines</em></h3>
+    <p class="content-subheading">Two authoritative frameworks form the evidence base for physical activity recommendations in clinical and public health practice.</p>
+
+    <div class="topics-grid">
+      <div class="topic-card">
+        <div class="card-top">
+          <span class="card-num">01</span>
+          <p class="topic-category w2-cat">Global Standard</p>
+          <h4 class="topic-title">WHO Physical Activity Guidelines</h4>
+          <p class="topic-desc">The 2020 WHO guidelines provide age-stratified recommendations grounded in extensive meta-analytic evidence linking activity to reduced risk of NCDs, mental illness, and premature mortality.</p>
+        </div>
+        <div class="card-body">
+          <p class="subsection-label">Adults (18–64)</p>
+          <ul class="detail-list">
+            <li>150–300 min/week moderate-intensity aerobic activity <strong>OR</strong> 75–150 min vigorous-intensity</li>
+            <li>Muscle-strengthening activities involving all major muscle groups ≥ 2 days/week</li>
+            <li>Limiting sedentary time; any movement is better than none</li>
+          </ul>
+          <p class="subsection-label" style="margin-top:10px;">Older Adults (65+)</p>
+          <ul class="detail-list">
+            <li>Same aerobic targets plus emphasis on multicomponent activity including balance and functional movement for fall prevention</li>
+            <li>Resistance training reduces frailty and supports cognitive health</li>
+          </ul>
+          <div class="insight-box w2-insight">
+            <p class="insight-label">Clinical Relevance</p>
+            Physical inactivity is the 4th leading risk factor for global mortality (WHO). Reaching even 50% of guidelines confers significant mental health benefit.
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="card-top">
+          <span class="card-num">02</span>
+          <p class="topic-category w2-cat">National Standard</p>
+          <h4 class="topic-title">Healthy People 2030 — Physical Activity</h4>
+          <p class="topic-desc">HP 2030 extends WHO principles with U.S.-specific population targets, emphasizing health equity and reducing the proportion of inactive adults from its baseline of ~25%.</p>
+        </div>
+        <div class="card-body">
+          <p class="subsection-label">Key Objectives</p>
+          <ul class="detail-list">
+            <li>Increase proportion of adults meeting aerobic + muscle-strengthening guidelines (PA-01)</li>
+            <li>Reduce proportion of adults engaging in no leisure-time physical activity (PA-02)</li>
+            <li>Increase proportion of adolescents meeting aerobic guidelines (PA-04)</li>
+            <li>Increase access to parks and recreational facilities in underserved communities</li>
+          </ul>
+          <p class="subsection-label" style="margin-top:10px;">Mental Health Link</p>
+          <ul class="detail-list">
+            <li>PA reduces depression symptoms with effect size comparable to pharmacotherapy in mild-moderate cases</li>
+            <li>Anxiety reduction documented after single bouts of moderate aerobic exercise</li>
+          </ul>
+          <div class="insight-box w2-insight">
+            <p class="insight-label">Disparity Focus</p>
+            HP 2030 specifically targets socioeconomic and racial gaps in physical activity access — context essential for patient-centered counseling.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><span class="sd-label">Exercise physiology</span></div>
+
+    <!-- AEROBIC vs ANAEROBIC -->
+    <h3 class="content-heading">Aerobic vs. <em>Anaerobic</em> Activity</h3>
+    <p class="content-subheading">Understanding metabolic pathways helps clinicians tailor recommendations to patient goals, fitness levels, and mental health needs.</p>
+
+    <div class="compare-wrap" style="margin-bottom:1.25rem;">
+      <div class="compare-header two-col">
+        <div class="ch-cell">Dimension</div>
+        <div class="ch-cell" style="color:var(--w2-hue);">Aerobic</div>
+        <div class="ch-cell" style="color:var(--w2-dark);">Anaerobic</div>
+      </div>
+      <div class="compare-row two-col"><div class="cr-cell">Energy system</div><div class="cr-cell">Oxidative phosphorylation (O₂-dependent)</div><div class="cr-cell">Glycolysis (ATP-PCr + lactate systems)</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Duration</div><div class="cr-cell">Sustained, &gt;2 min</div><div class="cr-cell">Short bursts, &lt;2 min</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Intensity</div><div class="cr-cell">Moderate (50–70% VO₂ max)</div><div class="cr-cell">High (&gt;80% VO₂ max)</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Cardiovascular benefit</div><div class="cr-cell dot-high">★★★ Strong</div><div class="cr-cell dot-mod">★★ Moderate</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Mental health impact</div><div class="cr-cell">BDNF ↑, cortisol regulation, antidepressant effect</div><div class="cr-cell">Endorphin surge, HIIT reduces anxiety acutely</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Muscle adaptation</div><div class="cr-cell">Type I fiber hypertrophy, mitochondrial density ↑</div><div class="cr-cell">Type II fiber hypertrophy, strength & power ↑</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Examples</div><div class="cr-cell">Walking, jogging, cycling, swimming</div><div class="cr-cell">Sprinting, weightlifting, HIIT intervals</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Fat metabolism</div><div class="cr-cell dot-high">Primary fuel source</div><div class="cr-cell dot-low">Glycogen primary; fat post-exercise (EPOC)</div></div>
+    </div>
+
+    <!-- ISOMETRIC vs ISOTONIC -->
+    <div class="section-divider"><span class="sd-label">Muscle mechanics</span></div>
+
+    <h3 class="content-heading">Isometric vs. <em>Isotonic</em> Activity</h3>
+    <p class="content-subheading">The distinction between static and dynamic contraction types has direct implications for rehabilitation, cardiovascular risk, and functional capacity.</p>
+
+    <div class="compare-wrap" style="margin-bottom:1.25rem;">
+      <div class="compare-header two-col">
+        <div class="ch-cell">Dimension</div>
+        <div class="ch-cell" style="color:var(--w2-hue);">Isometric</div>
+        <div class="ch-cell" style="color:var(--w2-dark);">Isotonic</div>
+      </div>
+      <div class="compare-row two-col"><div class="cr-cell">Definition</div><div class="cr-cell">Muscle contracts — no change in length or joint movement</div><div class="cr-cell">Muscle changes length; joint moves through range</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Subdivisions</div><div class="cr-cell">—</div><div class="cr-cell">Concentric (shortening) vs. Eccentric (lengthening)</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Blood pressure effect</div><div class="cr-cell dot-mod">Transient spike — caution in hypertension</div><div class="cr-cell dot-high">Promotes long-term BP reduction</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Rehab value</div><div class="cr-cell dot-high">High — post-injury, limited ROM, pain management</div><div class="cr-cell dot-mod">Moderate early; high for functional recovery</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Calorie burn</div><div class="cr-cell dot-low">Low during activity</div><div class="cr-cell dot-high">Higher; generates EPOC post-exercise</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Mental health use</div><div class="cr-cell">Planks, wall sits: mindfulness anchors; reduces anxiety with breath focus</div><div class="cr-cell">Full movement: mood lift, BDNF production, social exercise</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Clinical examples</div><div class="cr-cell">Plank, wall sit, hand grip, neck stabilization</div><div class="cr-cell">Walking, squats, bicep curls, yoga flows</div></div>
+    </div>
+
+    <!-- TIMING & CALORIES -->
+    <div class="topic-card" style="margin-bottom:1.25rem;">
+      <div class="card-top">
+        <span class="card-num">03</span>
+        <p class="topic-category w2-cat">Exercise Science</p>
+        <h4 class="topic-title">Timing of Exercise & Calorie Burning</h4>
+        <p class="topic-desc">When a patient exercises — and how that relates to their feeding window, sleep cycle, and cortisol rhythms — significantly affects both metabolic outcome and mental health impact.</p>
+      </div>
+      <div class="card-body">
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-bottom:1rem;">
+          <div class="insight-box w2-insight" style="margin:0;">
+            <p class="insight-label">Morning Exercise</p>
+            Aligns with cortisol peak; enhances alertness. Fasted exercise marginally increases fat oxidation. Mood benefit from AM exercise persists ~12h (Penn State research).
+          </div>
+          <div class="insight-box w2-insight" style="margin:0;">
+            <p class="insight-label">Afternoon/Evening</p>
+            Peak muscle strength, reaction time, and VO₂ max typically occur 4–6pm. Strength gains may be superior. Avoid vigorous exercise &lt;2h before sleep.
+          </div>
+          <div class="insight-box w2-insight" style="margin:0;">
+            <p class="insight-label">EPOC Effect</p>
+            Excess Post-exercise Oxygen Consumption elevates calorie burn 12–24h post-exercise. Higher intensity = more EPOC. Key for patients focused on metabolic health.
+          </div>
+        </div>
+        <p class="subsection-label">Calorie Burning Principles</p>
+        <ul class="detail-list">
+          <li>MET (Metabolic Equivalent of Task): walking = 3.5 METs; running = 7–10 METs. Calories = MET × weight (kg) × hours</li>
+          <li>Muscle mass is the single most influential factor in resting metabolic rate — resistance training compounds over time</li>
+          <li>Post-meal exercise (especially after dinner) blunts glycemic spikes and reduces fat storage in metabolically at-risk patients</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-divider"><span class="sd-label">Manual & movement therapies</span></div>
+
+    <h3 class="content-heading">Manual <em>Therapies</em></h3>
+    <p class="content-subheading">Hands-on approaches that work through neuromusculoskeletal, fascial, and autonomic nervous system pathways to reduce pain, anxiety, and somatic tension.</p>
+
+    <div class="practice-grid">
+      <div class="practice-card w2-practice">
+        <div class="practice-icon">∿</div>
+        <p class="practice-name">Massage Therapy</p>
+        <p class="practice-blurb">Reduces cortisol by ~31%, increases serotonin ~28% and dopamine ~31% (Field et al.). Activates parasympathetic nervous system; reduces pain via gate control theory and endorphin release.</p>
+        <div class="practice-tags">
+          <span class="ptag w2-ptag">Anxiety ↓</span>
+          <span class="ptag w2-ptag">Cortisol ↓</span>
+          <span class="ptag w2-ptag">Pain relief</span>
+          <span class="ptag w2-ptag">Sleep ↑</span>
+        </div>
+      </div>
+      <div class="practice-card w2-practice">
+        <div class="practice-icon">◎</div>
+        <p class="practice-name">Osteopathic Manipulative Medicine</p>
+        <p class="practice-blurb">OMM addresses somatic dysfunction through techniques including HVLA, muscle energy, myofascial release, and craniosacral therapy. Neurological mechanisms include afferent inhibition and autonomic modulation.</p>
+        <div class="practice-tags">
+          <span class="ptag w2-ptag">Somatic dysfunction</span>
+          <span class="ptag w2-ptag">Autonomic balance</span>
+          <span class="ptag w2-ptag">Fascia release</span>
+        </div>
+      </div>
+      <div class="practice-card w2-practice">
+        <div class="practice-icon">⟡</div>
+        <p class="practice-name">Chiropractic & Physiotherapy</p>
+        <p class="practice-blurb">Spinal manipulation alters joint receptor signaling and reduces central sensitization. Physiotherapy integrates manual techniques with exercise prescription for functional rehabilitation.</p>
+        <div class="practice-tags">
+          <span class="ptag w2-ptag">Joint mobilization</span>
+          <span class="ptag w2-ptag">Neuroreceptor reset</span>
+          <span class="ptag w2-ptag">Rehab integration</span>
+        </div>
+      </div>
+      <div class="practice-card w2-practice">
+        <div class="practice-icon">≋</div>
+        <p class="practice-name">Myofascial Release & Trigger Point</p>
+        <p class="practice-blurb">Sustained pressure on myofascial trigger points releases chronic muscular tension through neurological inhibition and improved local circulation. Particularly effective for tension headaches and low back pain.</p>
+        <div class="practice-tags">
+          <span class="ptag w2-ptag">Chronic tension</span>
+          <span class="ptag w2-ptag">Circulation ↑</span>
+          <span class="ptag w2-ptag">Headache relief</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="content-heading" style="margin-top:1rem;">Movement <em>Arts</em></h3>
+    <p class="content-subheading">Mind-body movement practices with strong evidence bases for mental health, balance, and autonomic regulation.</p>
+
+    <div class="practice-grid">
+      <div class="practice-card w2-practice">
+        <div class="practice-icon">𝄞</div>
+        <p class="practice-name">Yoga</p>
+        <p class="practice-blurb">Integrates physical postures (asana), breathing regulation (pranayama), and meditation. Reduces HPA axis reactivity, lowers cortisol, and increases GABA. Meta-analyses show significant effect on depression and anxiety. Multiple styles (hatha, vinyasa, restorative) suit different patient needs.</p>
+        <div class="practice-tags">
+          <span class="ptag w2-ptag">GABA ↑</span>
+          <span class="ptag w2-ptag">HPA regulation</span>
+          <span class="ptag w2-ptag">Flexibility</span>
+          <span class="ptag w2-ptag">Trauma-sensitive</span>
+          <span class="ptag w2-ptag">Chronic pain</span>
+        </div>
+      </div>
+      <div class="practice-card w2-practice">
+        <div class="practice-icon">☯</div>
+        <p class="practice-name">Tai Chi</p>
+        <p class="practice-blurb">Slow, flowing sequences combining movement, breath, and meditative focus. Exceptionally well-evidenced for fall prevention in older adults, reducing anxiety, and improving sleep quality. Low-impact — suitable for frail and elderly patients. Improves proprioception and interoception.</p>
+        <div class="practice-tags">
+          <span class="ptag w2-ptag">Fall prevention</span>
+          <span class="ptag w2-ptag">Anxiety ↓</span>
+          <span class="ptag w2-ptag">Balance</span>
+          <span class="ptag w2-ptag">Elderly-appropriate</span>
+        </div>
+      </div>
+      <div class="practice-card w2-practice">
+        <div class="practice-icon">∞</div>
+        <p class="practice-name">Qigong</p>
+        <p class="practice-blurb">Ancient Chinese practice combining movement, breath, and intention to cultivate and balance vital energy (qi). Evidence supports improvements in depression, fatigue (including cancer-related), blood pressure, and immune function. Can be practiced seated — ideal for limited-mobility patients.</p>
+        <div class="practice-tags">
+          <span class="ptag w2-ptag">Immune function</span>
+          <span class="ptag w2-ptag">Cancer fatigue</span>
+          <span class="ptag w2-ptag">BP regulation</span>
+          <span class="ptag w2-ptag">Limited mobility</span>
+        </div>
+      </div>
+      <div class="practice-card w2-practice">
+        <div class="practice-icon">✦</div>
+        <p class="practice-name">Acupuncture & Acupressure</p>
+        <p class="practice-blurb">Stimulation of specific points modulates the nervous system, reduces inflammatory cytokines, and promotes endorphin and serotonin release. Evidence supports use in chronic pain, anxiety, depression, insomnia, and chemotherapy-induced nausea. Acupressure (no needles) is patient self-administrable.</p>
+        <div class="practice-tags">
+          <span class="ptag w2-ptag">Endorphin ↑</span>
+          <span class="ptag w2-ptag">Insomnia</span>
+          <span class="ptag w2-ptag">Chronic pain</span>
+          <span class="ptag w2-ptag">Self-administrable</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><span class="sd-label">Patient counseling</span></div>
+
+    <h3 class="content-heading">Advising Patients & <em>Caregivers</em></h3>
+    <p class="content-subheading">Effective counseling on physical activity requires meeting patients where they are — physically, motivationally, and contextually.</p>
+
+    <div class="framework-box">
+      <h4 class="framework-title">The 5A's Framework for Physical Activity Counseling</h4>
+      <p style="font-size:12.5px; color:var(--ink-muted); margin-bottom:0.5rem;">Adapted from the evidence-based 5A's model widely used in behavior change counseling.</p>
+      <ol class="framework-steps">
+        <li><span class="step-bold">Assess</span> — Current activity level, functional capacity, barriers, readiness to change, comorbidities, medications affecting exercise tolerance (e.g. beta-blockers blunting heart rate response).</li>
+        <li><span class="step-bold">Advise</span> — Provide clear, personalized recommendation. "Based on what you've shared, I recommend starting with 20-minute walks 3 times per week." Connect activity to their specific health goals.</li>
+        <li><span class="step-bold">Agree</span> — Collaboratively set SMART goals. Patients who set their own goals are significantly more adherent. Include caregiver in planning when relevant.</li>
+        <li><span class="step-bold">Assist</span> — Address barriers: cost (free options), time (exercise snacking — 3×10 min equivalent to 30 min), safety, cultural preferences, pain management, social support.</li>
+        <li><span class="step-bold">Arrange</span> — Schedule follow-up. Refer to physical therapist, exercise physiologist, or community program. Connect caregiver with respite and their own activity resources.</li>
+      </ol>
+    </div>
+
+    <div class="callout w2-callout">
+      "The dose of exercise required for mental health benefits is lower than for cardiovascular benefit. Even a 10-minute walk produces measurable improvements in mood and anxiety."
+      <p class="callout-src">— Craft & Perna, 2004; replicated across multiple meta-analyses</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ WEEK 3 ═══════════════════ -->
+<section class="week-section" id="w3">
+  <div class="week-hero w3-hero">
+    <p class="hero-week-label w3-label">Week 3</p>
+    <h2 class="hero-title w3-title">Stress <em>Management</em></h2>
+    <p class="hero-desc">Stress is universal — but its experience is deeply personal. This week maps the physiology and psychology of stress, equips clinicians with tools for a structured stress inventory, unpacks the empathy-compassion distinction, and explores evidence-based practices that transform a patient's relationship with stress.</p>
+    <div class="hero-pillars">
+      <span class="pillar-chip w3-chip">Stress Physiology</span>
+      <span class="pillar-chip w3-chip">Eustress vs. Distress</span>
+      <span class="pillar-chip w3-chip">Stress Inventory Exercise</span>
+      <span class="pillar-chip w3-chip">Empathy vs. Compassion</span>
+      <span class="pillar-chip w3-chip">Counseling Skills</span>
+      <span class="pillar-chip w3-chip">Meditation & Mindfulness</span>
+      <span class="pillar-chip w3-chip">Tai Chi · Yoga · Qigong</span>
+    </div>
+  </div>
+
+  <div class="content-area">
+
+    <h3 class="content-heading">Understanding <em>Stress</em></h3>
+    <p class="content-subheading">Before clinicians can help patients manage stress, they must understand its architecture — biological, psychological, and contextual.</p>
+
+    <div class="topics-grid">
+      <div class="topic-card">
+        <div class="card-top">
+          <span class="card-num">01</span>
+          <p class="topic-category w3-cat">Physiology</p>
+          <h4 class="topic-title">The Neurobiology of Stress</h4>
+          <p class="topic-desc">Stress activates two interlocking systems whose chronic dysregulation underlies most stress-related illness.</p>
+        </div>
+        <div class="card-body">
+          <p class="subsection-label">The HPA Axis (Hypothalamic-Pituitary-Adrenal)</p>
+          <ul class="detail-list">
+            <li>Stressor → hypothalamus releases CRH → pituitary releases ACTH → adrenal cortex releases cortisol</li>
+            <li>Cortisol: anti-inflammatory short-term; immunosuppressive, hippocampal-damaging long-term</li>
+            <li>Chronic activation shrinks hippocampal volume — linked to depression, memory impairment, PTSD</li>
+          </ul>
+          <p class="subsection-label" style="margin-top:10px;">The Sympathetic-Adrenal-Medullary (SAM) Axis</p>
+          <ul class="detail-list">
+            <li>Immediate fight-or-flight: epinephrine + norepinephrine → HR ↑, BP ↑, digestion ↓, pupils dilate</li>
+            <li>Designed for acute threats; chronic activation = allostatic overload</li>
+            <li>Vagal withdrawal (reduced HRV) is a measurable biomarker of stress burden</li>
+          </ul>
+          <div class="insight-box w3-insight">
+            <p class="insight-label">Key Teaching Point</p>
+            The body cannot distinguish between a lion and a deadline. Every chronic stressor activates the same ancient survival circuitry — with the same physiological costs.
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="card-top">
+          <span class="card-num">02</span>
+          <p class="topic-category w3-cat">Psychology</p>
+          <h4 class="topic-title">Eustress, Distress & the Stress Response</h4>
+          <p class="topic-desc">Hans Selye's foundational distinction between stress that promotes growth and stress that causes harm — and the clinical tools to help patients identify which is which.</p>
+        </div>
+        <div class="card-body">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:1rem;">
+            <div class="insight-box w3-insight" style="margin:0;">
+              <p class="insight-label">Eustress (Positive)</p>
+              Motivating, within coping capacity. Examples: new job, exercise, creative challenge. Promotes growth, performance, resilience. Short-term cortisol is adaptive.
+            </div>
+            <div class="insight-box w3-insight" style="margin:0; background:rgba(123,79,138,0.18);">
+              <p class="insight-label">Distress (Negative)</p>
+              Overwhelming, chronic, or beyond coping resources. Examples: grief, trauma, caregiver burden. Leads to burnout, immune dysfunction, cardiovascular disease.
+            </div>
+          </div>
+          <p class="subsection-label">Selye's General Adaptation Syndrome</p>
+          <ul class="detail-list">
+            <li><strong>Alarm:</strong> Acute mobilization — fight-or-flight activated</li>
+            <li><strong>Resistance:</strong> Body adapts; coping engaged; cortisol sustained</li>
+            <li><strong>Exhaustion:</strong> Coping resources depleted — illness, burnout, breakdown</li>
+          </ul>
+          <p class="subsection-label" style="margin-top:10px;">Psychological Dimensions</p>
+          <ul class="detail-list">
+            <li>Perceived control is the primary mediator: uncontrollable stressors cause far greater damage than controllable ones (Seligman's learned helplessness)</li>
+            <li>Cognitive appraisal (Lazarus): it is not the stressor but how it is interpreted that determines the stress response</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRESS INVENTORY EXERCISE -->
+    <div class="exercise-box w3-exercise">
+      <h4 class="exercise-title">Clinical Exercise: The Stress Inventory</h4>
+      <p class="exercise-sub">Guided group exercise · ~25 minutes · Suitable for individual or group sessions</p>
+      <p style="font-size:13px; color:var(--w3-dark); line-height:1.7; margin-bottom:1.25rem;">Patients (and clinicians) list every current stressor, then sort them into two categories. This deceptively simple exercise is among the most therapeutically powerful tools for regaining a sense of agency.</p>
+      <div class="inventory-grid">
+        <div class="inv-col">
+          <p class="inv-col-title">Things I can do something about</p>
+          <div class="inv-item">Workload & task management</div>
+          <div class="inv-item">Relationship communication</div>
+          <div class="inv-item">Physical health behaviors</div>
+          <div class="inv-item">Financial planning steps</div>
+          <div class="inv-item">Sleep hygiene & routines</div>
+          <div class="inv-item">Setting limits with others</div>
+          <div class="inv-item">Seeking professional support</div>
+          <div class="inv-item">Delegating responsibilities</div>
+        </div>
+        <div class="inv-col">
+          <p class="inv-col-title">Things I cannot control</p>
+          <div class="inv-item">Other people's choices / behaviors</div>
+          <div class="inv-item">Past events & decisions</div>
+          <div class="inv-item">Illness diagnosis (initial)</div>
+          <div class="inv-item">Natural disasters, global events</div>
+          <div class="inv-item">Economic conditions / markets</div>
+          <div class="inv-item">Death of loved ones</div>
+          <div class="inv-item">Others' opinions of us</div>
+          <div class="inv-item">Genetic predispositions</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem; padding:0.85rem 1rem; background:rgba(255,255,255,0.55); border-radius:8px; font-size:12.5px; color:var(--w3-dark); line-height:1.65;">
+        <strong>Facilitation note:</strong> After sorting, ask patients: "What percentage of your worry-time goes to Column 2?" Most are startled — it is typically 70–80%. The goal is not dismissal of Column 2 concerns, but conscious reallocation of mental energy toward Column 1. Introduce the Serenity Prayer as a secular cognitive anchor: wisdom to know the difference.
+      </div>
+    </div>
+
+    <div class="section-divider"><span class="sd-label">Empathy & compassion</span></div>
+
+    <div class="topic-card featured" style="margin-bottom:1.25rem;">
+      <div class="featured-inner">
+        <div>
+          <div class="card-top">
+            <span class="card-num">03</span>
+            <p class="topic-category w3-cat">Clinical Distinction</p>
+            <h4 class="topic-title">Empathy vs. Compassion</h4>
+            <p class="topic-desc">One of the most consequential distinctions in healthcare — for patient outcomes, caregiver wellbeing, and clinician longevity. Understanding both is essential for sustainable therapeutic relationships.</p>
+          </div>
+          <div class="card-body">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:1rem;">
+              <div class="insight-box w3-insight" style="margin:0;">
+                <p class="insight-label">Empathy</p>
+                Feeling with the patient — resonating with their emotional state. Essential for connection. Risk: empathic distress, compassion fatigue, vicarious trauma if unchecked.
+              </div>
+              <div class="insight-box w3-insight" style="margin:0;">
+                <p class="insight-label">Compassion</p>
+                Feeling for the patient + motivation to act. Includes emotional attunement but adds equanimity and action orientation. Associated with clinician resilience (Tania Singer, Max Planck Institute).
+              </div>
+            </div>
+            <p class="subsection-label">Key Research Finding</p>
+            <ul class="detail-list">
+              <li>Empathy training alone correlates with burnout in high-acuity settings — clinicians "absorb" patient suffering</li>
+              <li>Compassion training (adding equanimity) is associated with reduced burnout and increased prosocial motivation</li>
+              <li>Neuroscience: empathy activates pain-processing regions (insula, ACC); compassion activates reward and affiliation regions (striatum, medial PFC)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="featured-right">
+          <div class="card-body">
+            <p class="subsection-label">Counseling: The Compassionate Approach</p>
+            <ol class="framework-steps">
+              <li><span class="step-bold">Presence first</span> — Full attention before advice. Silence is therapeutic. "I'm here with you in this."</li>
+              <li><span class="step-bold">Validate before solving</span> — "That sounds incredibly hard" before "Have you tried…"</li>
+              <li><span class="step-bold">Notice your own state</span> — Brief internal check-in before difficult conversations. Dysregulated clinician cannot regulate patient.</li>
+              <li><span class="step-bold">Offer, don't prescribe</span> — "Would it be helpful if we talked about some strategies?" preserves patient agency.</li>
+              <li><span class="step-bold">Include caregivers</span> — Caregivers carry disproportionate invisible stress. Acknowledge their burden explicitly. "How are YOU doing?"</li>
+            </ol>
+            <div class="insight-box w3-insight" style="margin-top:1rem;">
+              <p class="insight-label">Caregiver Note</p>
+              Caregiver burden is a clinical diagnosis (Z63.6). Family members of chronically ill patients have 2–3× higher rates of depression. Compassionate care includes addressing the whole family system.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><span class="sd-label">Evidence-based destress practices</span></div>
+
+    <h3 class="content-heading">Practices that <em>Transform</em> Stress</h3>
+    <p class="content-subheading">These evidence-based modalities work through distinct but overlapping mechanisms — all ultimately reducing allostatic load and increasing vagal tone.</p>
+
+    <div class="practice-grid">
+      <div class="practice-card w3-practice">
+        <div class="practice-icon">◎</div>
+        <p class="practice-name">Meditation</p>
+        <p class="practice-blurb">Focused attention, open monitoring, and loving-kindness practices each show distinct neural signatures. MBSR (Mindfulness-Based Stress Reduction, Jon Kabat-Zinn) has the strongest clinical evidence base: reduces cortisol, amygdala reactivity, and inflammatory markers (IL-6, CRP).</p>
+        <div class="practice-tags">
+          <span class="ptag w3-ptag">Amygdala ↓</span>
+          <span class="ptag w3-ptag">Cortisol ↓</span>
+          <span class="ptag w3-ptag">HRV ↑</span>
+          <span class="ptag w3-ptag">MBSR protocol</span>
+        </div>
+      </div>
+      <div class="practice-card w3-practice">
+        <div class="practice-icon">∿</div>
+        <p class="practice-name">Mindfulness</p>
+        <p class="practice-blurb">Present-moment non-judgmental awareness as a daily disposition rather than formal practice. Associated with prefrontal cortex thickening (Lazar et al.), reduced rumination, and improved emotional regulation. Apps (Headspace, Calm) increase access but do not replace structured training.</p>
+        <div class="practice-tags">
+          <span class="ptag w3-ptag">PFC ↑</span>
+          <span class="ptag w3-ptag">Rumination ↓</span>
+          <span class="ptag w3-ptag">Daily practice</span>
+          <span class="ptag w3-ptag">Accessible</span>
+        </div>
+      </div>
+      <div class="practice-card w3-practice">
+        <div class="practice-icon">☯</div>
+        <p class="practice-name">Tai Chi for Stress</p>
+        <p class="practice-blurb">The meditative quality of Tai Chi — continuous slow movement with full attention — produces a moving meditation effect. Studies show significant reductions in perceived stress, anxiety, and depression scores across chronic disease populations.</p>
+        <div class="practice-tags">
+          <span class="ptag w3-ptag">Moving meditation</span>
+          <span class="ptag w3-ptag">Anxiety ↓</span>
+          <span class="ptag w3-ptag">All ages</span>
+        </div>
+      </div>
+      <div class="practice-card w3-practice">
+        <div class="practice-icon">𝄞</div>
+        <p class="practice-name">Yoga for Stress</p>
+        <p class="practice-blurb">Pranayama (yogic breathing) directly stimulates the vagus nerve, rapidly shifting the ANS toward parasympathetic dominance. Restorative and yin yoga styles are particularly indicated for chronic stress and burnout. Reduces salivary cortisol measurably in a single session.</p>
+        <div class="practice-tags">
+          <span class="ptag w3-ptag">Vagal tone ↑</span>
+          <span class="ptag w3-ptag">Cortisol ↓</span>
+          <span class="ptag w3-ptag">Burnout recovery</span>
+        </div>
+      </div>
+      <div class="practice-card w3-practice">
+        <div class="practice-icon">∞</div>
+        <p class="practice-name">Qigong for Stress</p>
+        <p class="practice-blurb">Breath-movement synchronization in qigong entrains respiratory and cardiovascular rhythms, enhancing HRV — a direct measure of ANS resilience. Meta-analyses confirm reductions in perceived stress and improvements in psychological wellbeing across diverse populations.</p>
+        <div class="practice-tags">
+          <span class="ptag w3-ptag">HRV ↑</span>
+          <span class="ptag w3-ptag">ANS resilience</span>
+          <span class="ptag w3-ptag">Breath-entrainment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout w3-callout">
+      "Between stimulus and response there is a space. In that space is our power to choose our response. In our response lies our growth and our freedom."
+      <p class="callout-src">— Viktor Frankl, Man's Search for Meaning</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ WEEK 4 ═══════════════════ -->
+<section class="week-section" id="w4">
+  <div class="week-hero w4-hero">
+    <p class="hero-week-label w4-label">Week 4</p>
+    <h2 class="hero-title w4-title">Spiritual <em>Wellness</em></h2>
+    <p class="hero-desc">Spiritual wellness is not synonymous with religion — it is the dimension of health concerned with meaning, purpose, connection, and the experience of one's own life as worthwhile. This week provides frameworks to help patients — and clinicians — explore these often-neglected yet foundational aspects of wellbeing.</p>
+    <div class="hero-pillars">
+      <span class="pillar-chip w4-chip">Contentment & Peace</span>
+      <span class="pillar-chip w4-chip">Wellness Across the Lifespan</span>
+      <span class="pillar-chip w4-chip">Purpose</span>
+      <span class="pillar-chip w4-chip">Contribution</span>
+      <span class="pillar-chip w4-chip">Joy & Happiness</span>
+    </div>
+  </div>
+
+  <div class="content-area">
+
+    <h3 class="content-heading">Contentment, Peace & <em>Presence</em></h3>
+    <p class="content-subheading">Before helping patients find purpose, clinicians must understand what the literature means by contentment — and why it differs from happiness.</p>
+
+    <div class="topics-grid">
+      <div class="topic-card">
+        <div class="card-top">
+          <span class="card-num">01</span>
+          <p class="topic-category w4-cat">Core Concepts</p>
+          <h4 class="topic-title">Defining Contentment & Inner Peace</h4>
+          <p class="topic-desc">Contentment is a stable, low-arousal positive state — distinct from the high-arousal excitement of happiness. It is the felt sense that one's life, in this moment, is enough.</p>
+        </div>
+        <div class="card-body">
+          <p class="subsection-label">Contentment (vs. Happiness)</p>
+          <ul class="detail-list">
+            <li><strong>Happiness</strong> = hedonic, episodic, arousal-dependent. Driven by positive events and met expectations</li>
+            <li><strong>Contentment</strong> = eudaimonic, dispositional, equanimity-based. Persists independent of external circumstances</li>
+            <li>Research: contentment is more predictive of long-term wellbeing than happiness peaks (Kahneman, Diener)</li>
+            <li>Clinically: patients can be deeply ill and simultaneously content — this is a therapeutic goal within reach</li>
+          </ul>
+          <p class="subsection-label" style="margin-top:10px;">Inner Peace</p>
+          <ul class="detail-list">
+            <li>Defined as freedom from internal conflict — not the absence of difficulty, but the presence of acceptance</li>
+            <li>Distinct from resignation: peace includes agency, whereas resignation is passive</li>
+            <li>Cultivated through: acceptance practices, gratitude, letting go of unresolvable past, present-moment awareness</li>
+          </ul>
+          <div class="insight-box w4-insight">
+            <p class="insight-label">Clinical Application</p>
+            Ask patients: "What would it feel like to be at peace with where you are, right now?" The question alone is often therapeutic — most patients have never been asked it.
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="card-top">
+          <span class="card-num">02</span>
+          <p class="topic-category w4-cat">Lifespan Perspective</p>
+          <h4 class="topic-title">Wellness as a Relative Dynamic</h4>
+          <p class="topic-desc">Wellness is not a fixed state to be achieved — it is contextually defined by the person's age, stage, values, and circumstances. What constitutes flourishing at 25 is fundamentally different at 75.</p>
+        </div>
+        <div class="card-body">
+          <p class="subsection-label">Erikson's Psychosocial Framework Applied</p>
+          <ul class="detail-list">
+            <li><strong>Young adults:</strong> Intimacy vs isolation — wellness = authentic connection and relational security</li>
+            <li><strong>Middle adults:</strong> Generativity vs stagnation — wellness = meaningful contribution, mentorship, legacy-building</li>
+            <li><strong>Older adults:</strong> Ego integrity vs despair — wellness = acceptance of life as lived; finding it was worth it</li>
+          </ul>
+          <p class="subsection-label" style="margin-top:10px;">Practical Implications</p>
+          <ul class="detail-list">
+            <li>Never apply a universal wellness metric to patients across ages — it will miss or harm</li>
+            <li>Grief, loss, and physical limitation can coexist with genuine wellness if the patient has meaning and acceptance</li>
+            <li>The goal shifts: from optimization to integration as patients age</li>
+          </ul>
+          <div class="insight-box w4-insight">
+            <p class="insight-label">Reframe</p>
+            Wellness in a 90-year-old with multiple chronic conditions might mean: meaningful daily human contact, comfort, a sense that their life mattered. Meet them there.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><span class="sd-label">Purpose & contribution</span></div>
+
+    <h3 class="content-heading">Finding & Defining <em>Purpose</em></h3>
+    <p class="content-subheading">A sense of purpose is among the most powerful protective factors in mental and physical health — associated with lower mortality, better cardiovascular outcomes, and significantly reduced dementia risk.</p>
+
+    <div class="purpose-quad">
+      <div class="pq-cell">
+        <div class="pq-num" style="color:var(--w4-light);">I</div>
+        <h5 class="pq-title">What do you love?</h5>
+        <p class="pq-desc">Activities, relationships, ideas, and moments that produce genuine engagement and aliveness. Not what you're "supposed" to love — what actually calls you.</p>
+      </div>
+      <div class="pq-cell">
+        <div class="pq-num" style="color:var(--w4-light);">II</div>
+        <h5 class="pq-title">What are you good at?</h5>
+        <p class="pq-desc">Strengths, skills, and natural capacities — including those others might have identified before you did. Often overlooked as "too ordinary" by the patient themselves.</p>
+      </div>
+      <div class="pq-cell">
+        <div class="pq-num" style="color:var(--w4-light);">III</div>
+        <h5 class="pq-title">What does the world need?</h5>
+        <p class="pq-desc">Where is there a gap, a problem, a longing that your presence could address? Purpose is almost always relational — it exists in service to something beyond the self.</p>
+      </div>
+      <div class="pq-cell" style="border: 1.5px solid rgba(184,115,51,0.35); background: var(--w4-pale);">
+        <div class="pq-num" style="color:var(--w4-light);">✦</div>
+        <h5 class="pq-title" style="color:var(--w4-dark);">Ikigai — your reason for being</h5>
+        <p class="pq-desc">The Japanese concept: where love, skill, and contribution meet. Not a destination — an ongoing discovery. Clinicians can guide patients toward this center through Socratic questioning.</p>
+      </div>
+    </div>
+
+    <div class="framework-box">
+      <h4 class="framework-title">Helping Patients Find Purpose: A Clinical Conversation Guide</h4>
+      <ol class="framework-steps">
+        <li><span class="step-bold">Start with memory</span> — "When was a time in your life when you felt most alive? What were you doing?" Past peak experiences reveal latent purpose.</li>
+        <li><span class="step-bold">Probe strengths</span> — "What do people most often thank you for? What comes so naturally to you that you forget others struggle with it?"</li>
+        <li><span class="step-bold">Explore losses</span> — "If you were told you had 6 months to live, what would you regret not having done or said?" Loss of purpose is often clearer than its presence.</li>
+        <li><span class="step-bold">Connect to current capacity</span> — Purpose doesn't require grand gestures. A homebound elder who writes letters to grandchildren is living with purpose. Meet patients in their actual life.</li>
+        <li><span class="step-bold">Build micro-commitments</span> — "What is one small thing you could do this week that would feel meaningful?" Momentum builds identity.</li>
+        <li><span class="step-bold">Include caregivers</span> — Caregivers often lose their own sense of purpose to the role. Ask them the same questions. Their wellbeing is part of the patient's wellbeing.</li>
+      </ol>
+    </div>
+
+    <div class="section-divider"><span class="sd-label">Contribution & legacy</span></div>
+
+    <div class="topic-card featured" style="margin-bottom:1.25rem;">
+      <div class="featured-inner">
+        <div>
+          <div class="card-top">
+            <span class="card-num">03</span>
+            <p class="topic-category w4-cat">Contribution</p>
+            <h4 class="topic-title">What Do You Wish to Contribute?</h4>
+            <p class="topic-desc">Contribution — the deliberate giving of oneself to something beyond personal gain — is the fulcrum of generativity and spiritual wellbeing across the lifespan.</p>
+          </div>
+          <div class="card-body">
+            <p class="subsection-label">Why Contribution Heals</p>
+            <ul class="detail-list">
+              <li>Volunteering reduces mortality risk by ~22% (meta-analysis, Okun et al., 2013)</li>
+              <li>Acts of giving activate the brain's reward circuitry — the "helper's high" involves oxytocin, serotonin, and dopamine</li>
+              <li>Patients with chronic illness who help others report higher quality of life and pain tolerance</li>
+              <li>Legacy work (writing memoirs, teaching grandchildren, creating something lasting) is associated with reduced death anxiety</li>
+            </ul>
+            <p class="subsection-label" style="margin-top:10px;">Creating a Contribution Plan</p>
+            <ul class="detail-list">
+              <li>Start with values: "What matters most to you? What do you want your life to have stood for?"</li>
+              <li>Identify domains: family, community, profession, creativity, spirituality, environment</li>
+              <li>Define one concrete contribution per domain for this year</li>
+              <li>Name the legacy: "What do you want people to say about you at your memorial?"</li>
+            </ul>
+          </div>
+        </div>
+        <div class="featured-right">
+          <div class="card-body">
+            <p class="subsection-label">Contribution at Every Stage</p>
+            <div class="practice-grid" style="grid-template-columns:1fr; gap:8px; margin-bottom:0;">
+              <div class="practice-card w4-practice" style="padding:0.9rem;">
+                <p class="practice-name" style="font-size:0.95rem;">Young Adults</p>
+                <p class="practice-blurb" style="font-size:11.5px;">Mentoring peers, community service, building skills to give back, early career impact, environmental action.</p>
+              </div>
+              <div class="practice-card w4-practice" style="padding:0.9rem;">
+                <p class="practice-name" style="font-size:0.95rem;">Middle Adults</p>
+                <p class="practice-blurb" style="font-size:11.5px;">Mentoring younger colleagues, parenting and teaching, leadership, community building, professional legacy projects.</p>
+              </div>
+              <div class="practice-card w4-practice" style="padding:0.9rem;">
+                <p class="practice-name" style="font-size:0.95rem;">Older Adults</p>
+                <p class="practice-blurb" style="font-size:11.5px;">Oral history, wisdom-sharing, intergenerational connection, volunteer roles, spiritual testimony, memory books.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><span class="sd-label">Joy & happiness</span></div>
+
+    <h3 class="content-heading">Gaining Clarity on <em>Joy & Happiness</em></h3>
+    <p class="content-subheading">Joy and happiness are often conflated but are distinct experiences with different triggers, durations, and clinical implications. Helping patients distinguish them is itself a therapeutic act.</p>
+
+    <div class="compare-wrap" style="margin-bottom:1.25rem;">
+      <div class="compare-header two-col">
+        <div class="ch-cell">Dimension</div>
+        <div class="ch-cell" style="color:var(--w4-hue);">Happiness</div>
+        <div class="ch-cell" style="color:var(--w4-dark);">Joy</div>
+      </div>
+      <div class="compare-row two-col"><div class="cr-cell">Nature</div><div class="cr-cell">Episodic, condition-dependent</div><div class="cr-cell">Dispositional, condition-independent</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Arousal level</div><div class="cr-cell">High arousal — excitement, pleasure</div><div class="cr-cell">Low arousal — deep satisfaction, gratitude</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Trigger</div><div class="cr-cell">External events: good news, achievement, reward</div><div class="cr-cell">Internal orientation: connection, meaning, grace</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Cultivated by</div><div class="cr-cell">Pursuing pleasure, reaching goals, positive events</div><div class="cr-cell">Gratitude, acceptance, presence, service</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Present during hardship?</div><div class="cr-cell dot-low">Rarely — usually displaced by suffering</div><div class="cr-cell dot-high">Yes — can coexist with grief, illness, loss</div></div>
+      <div class="compare-row two-col"><div class="cr-cell">Brené Brown distinction</div><div class="cr-cell">Happiness is tied to circumstances</div><div class="cr-cell">Joy is an orientation of gratitude toward uncertainty</div></div>
+    </div>
+
+    <div class="topics-grid" style="margin-bottom:1.25rem;">
+      <div class="topic-card">
+        <div class="card-top">
+          <p class="topic-category w4-cat">Practice</p>
+          <h4 class="topic-title">Cultivating Joy in Clinical Settings</h4>
+        </div>
+        <div class="card-body">
+          <ul class="detail-list">
+            <li><strong>Gratitude practice:</strong> 3 specific things daily — specificity is key ("the smell of coffee this morning" not "I'm grateful for coffee"). Neurologically rewires negativity bias over 8 weeks</li>
+            <li><strong>Savoring:</strong> Deliberately slowing down and attending to positive moments as they occur. Extends emotional memory encoding of positive events</li>
+            <li><strong>Awe practices:</strong> Nature, music, art, witnessing skill or kindness. Awe produces prosocial behavior, reduces self-focused rumination</li>
+            <li><strong>Bibliotherapy & storytelling:</strong> Reading or writing about moments of joy and meaning strengthens neural pathways associated with them</li>
+          </ul>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="card-top">
+          <p class="topic-category w4-cat">Assessment</p>
+          <h4 class="topic-title">Asking Patients About Joy</h4>
+        </div>
+        <div class="card-body">
+          <p class="subsection-label">Key Questions for Clinical Conversation</p>
+          <ul class="detail-list">
+            <li>"When did you last feel genuinely at peace — not happy necessarily, but peaceful?"</li>
+            <li>"What in your day-to-day life still brings you something that feels like joy?"</li>
+            <li>"What are you looking forward to?" (even small things indicate preserved capacity for future-orientation)</li>
+            <li>"Is there something you used to love doing that you've stopped?"</li>
+            <li>"What would feel like enough — not everything, but enough — right now?"</li>
+          </ul>
+          <div class="insight-box w4-insight">
+            <p class="insight-label">Clinical Note</p>
+            Anhedonia (inability to feel pleasure) is a core symptom of depression. Preserved capacity for joy, even in difficult circumstances, is a positive prognostic indicator. Tracking it over time is clinically meaningful.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout w4-callout">
+      "The purpose of life is not to be happy. It is to be useful, to be honorable, to be compassionate, to have it make some difference that you have lived and lived well."
+      <p class="callout-src">— Ralph Waldo Emerson</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="program-footer">
+  <div class="footer-logo">Equi<em>lib</em>rium</div>
+  <p style="font-size:11px; color:rgba(255,255,255,0.3); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:1rem;">Integrative Mental Wellness Program</p>
+  <div class="footer-week-dots">
+    <div class="week-dot wd2" style="opacity:0.6;"></div>
+    <div class="week-dot wd3" style="opacity:0.6;"></div>
+    <div class="week-dot wd4" style="opacity:0.6;"></div>
+  </div>
+  <p class="footer-desc">Weeks 2–4 of a curriculum designed for clinicians and caregivers — covering physical activity science, stress management frameworks, and the dimensions of spiritual wellness including purpose, contribution, contentment, and joy.</p>
+  <p class="footer-disclaimer">This curriculum is for educational and clinical training purposes. Content is evidence-informed but does not constitute individualized medical advice. All clinical interventions should be adapted to the individual patient's context, values, and clinical presentation.</p>
+</footer>
+
+<script>
+function showWeek(id) {
+  document.querySelectorAll('.week-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.wnav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector('.wnav-btn.' + id).classList.add('active');
+  window.scrollTo({ top: document.querySelector('.week-nav').offsetTop - 10, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
